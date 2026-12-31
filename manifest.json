@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Open in Stream Tube",
+  "name": "__MSG_extName__",
   "version": "1.0.0",
-  "description": "Opens YouTube links in the Stream Tube desktop app, either automatically or after asking you.",
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
   "minimum_chrome_version": "114",
   "permissions": ["storage", "contextMenus", "scripting"],
   "host_permissions": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
@@ -16,7 +17,7 @@
   "background": { "service_worker": "background.js" },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Open in Stream Tube",
+    "default_title": "__MSG_extName__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -26,7 +27,7 @@
   "commands": {
     "open-page": {
       "suggested_key": { "default": "Alt+S" },
-      "description": "Open the current YouTube page in Stream Tube"
+      "description": "__MSG_commandOpen__"
     }
   },
   "content_scripts": [

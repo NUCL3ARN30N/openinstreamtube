@@ -1,0 +1,161 @@
+{
+  "extName": {
+    "message": "Open in Stream Tube"
+  },
+  "extDescription": {
+    "message": "Opens YouTube links in the Stream Tube desktop app, either automatically or after asking you."
+  },
+  "commandOpen": {
+    "message": "Open the current YouTube page in Stream Tube"
+  },
+  "menuOpenLink": {
+    "message": "Open link in Stream Tube"
+  },
+  "openInApp": {
+    "message": "Open in Stream Tube"
+  },
+  "heading": {
+    "message": "Open in $1"
+  },
+  "ask_video": {
+    "message": "Open this video in $1?"
+  },
+  "ask_short": {
+    "message": "Open this Short in $1?"
+  },
+  "ask_playlist": {
+    "message": "Open this playlist in $1?"
+  },
+  "ask_channel": {
+    "message": "Open this channel in $1?"
+  },
+  "askNote": {
+    "message": "If you stay on YouTube, you won't be asked again in this tab."
+  },
+  "stay": {
+    "message": "Stay on YouTube"
+  },
+  "remember": {
+    "message": "Remember my choice"
+  },
+  "opened": {
+    "message": "Opened in $1"
+  },
+  "openedPaused": {
+    "message": "This tab stays paused."
+  },
+  "openedBrowsing": {
+    "message": "You can keep browsing here."
+  },
+  "openAgain": {
+    "message": "Open again"
+  },
+  "keepBrowsing": {
+    "message": "Keep browsing"
+  },
+  "useYouTube": {
+    "message": "Use YouTube instead"
+  },
+  "nothingHappened": {
+    "message": "Nothing happened? Allow the browser's prompt, or $1."
+  },
+  "installApp": {
+    "message": "install Stream Tube"
+  },
+  "failed": {
+    "message": "Couldn't open this channel"
+  },
+  "failedNote": {
+    "message": "Its channel ID could not be looked up on YouTube."
+  },
+  "tryAgain": {
+    "message": "Try again"
+  },
+  "noPage": {
+    "message": "No YouTube video here"
+  },
+  "open_video": {
+    "message": "Open this video"
+  },
+  "open_short": {
+    "message": "Open this Short"
+  },
+  "open_playlist": {
+    "message": "Open this playlist"
+  },
+  "open_channel": {
+    "message": "Open this channel"
+  },
+  "resume": {
+    "message": "Resume in this tab"
+  },
+  "modeTitle": {
+    "message": "YouTube links"
+  },
+  "mode_ask": {
+    "message": "Ask me"
+  },
+  "mode_auto": {
+    "message": "Always open"
+  },
+  "mode_off": {
+    "message": "Off"
+  },
+  "hint_ask": {
+    "message": "Asks before a YouTube page opens in Stream Tube."
+  },
+  "hint_auto": {
+    "message": "YouTube pages open in Stream Tube right away."
+  },
+  "hint_off": {
+    "message": "Only opens Stream Tube when you use a button, Alt+S or the right-click menu."
+  },
+  "rule_default": {
+    "message": "Default"
+  },
+  "rule_always": {
+    "message": "Always"
+  },
+  "rule_never": {
+    "message": "Never"
+  },
+  "typesTitle": {
+    "message": "Link types"
+  },
+  "type_videos": {
+    "message": "Videos and live streams"
+  },
+  "type_shorts": {
+    "message": "Shorts"
+  },
+  "type_playlists": {
+    "message": "Playlists"
+  },
+  "type_channels": {
+    "message": "Channels"
+  },
+  "optionsTitle": {
+    "message": "Options"
+  },
+  "allSites": {
+    "message": "Links on all websites"
+  },
+  "allSitesNote": {
+    "message": "Skips YouTube when you click a link elsewhere. Needs \"Always open\". Reload open pages afterwards."
+  },
+  "showButton": {
+    "message": "Button on YouTube pages"
+  },
+  "closeTab": {
+    "message": "Close the YouTube tab"
+  },
+  "closeTabNote": {
+    "message": "Turn this on once your browser always allows Stream Tube links."
+  },
+  "exceptionsTitle": {
+    "message": "Channel exceptions"
+  },
+  "removeException": {
+    "message": "Remove $1"
+  }
+}

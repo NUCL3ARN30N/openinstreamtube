@@ -1,18 +1,15 @@
-const HINTS = {
-  ask: "Asks before a YouTube page opens in Stream Tube.",
-  auto: "YouTube pages open in Stream Tube right away.",
-  off: "Nothing happens unless you use the button above or the right-click menu.",
-};
-const PAGE_LABEL = { video: "Open this video", short: "Open this Short", playlist: "Open this playlist", channel: "Open this channel" };
+document.documentElement.lang = chrome.i18n.getUILanguage();
+document.title = t("extName");
+document.querySelector("h1").append(...tNodes("heading",
+  Object.assign(document.createElement("span"), { className: "accent", textContent: "Stream Tube" })));
+for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = t(node.dataset.i18n);
 
 const inputs = [...document.querySelectorAll("input[name]:not([name=rule])")];
 
 function showMode(mode) {
-  document.getElementById("modeHint").textContent = HINTS[mode];
+  document.getElementById("modeHint").textContent = t("hint_" + mode);
   document.getElementById("kinds").disabled = mode === "off";
 }
-
-const RULE_LABEL = { always: "Always", never: "Never" };
 
 function showExceptions(settings) {
   const keys = Object.keys(settings).filter((key) => key.startsWith(CHANNEL_PREFIX))
@@ -24,10 +21,10 @@ function showExceptions(settings) {
     const part = (tag, className, text) =>
       item.appendChild(Object.assign(document.createElement(tag), { className, textContent: text }));
     part("span", "name", name).title = name;
-    part("span", "rule", RULE_LABEL[rule]);
+    part("span", "rule", t("rule_" + rule));
     const remove = part("button", "icon-btn", "");
     remove.type = "button";
-    remove.ariaLabel = `Remove ${name}`;
+    remove.ariaLabel = t("removeException", name);
     remove.append(Object.assign(document.createElement("span"), { className: "msr", ariaHidden: "true", textContent: "close" }));
     remove.addEventListener("click", () => chrome.storage.sync.remove(key));
     return item;
@@ -93,7 +90,7 @@ async function showChannel(settings, target) {
   });
 
   const open = document.getElementById("open");
-  document.getElementById("openLabel").textContent = PAGE_LABEL[page.target.kind];
+  document.getElementById("openLabel").textContent = t("open_" + page.target.kind);
   open.disabled = false;
   open.addEventListener("click", async () => {
     await chrome.tabs.sendMessage(tab.id, { type: "open" }).catch(() => {});

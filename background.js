@@ -5,7 +5,7 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: "open-link",
-      title: "Open link in Stream Tube",
+      title: t("menuOpenLink"),
       contexts: ["link"],
       targetUrlPatterns: ["*://*.youtube.com/*", "*://youtube.com/*", "*://youtu.be/*"],
     });

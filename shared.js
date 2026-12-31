@@ -1,6 +1,14 @@
 // Shared by the content script, the service worker and the popup.
 const APP_URL = "https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop";
 
+const t = (key, ...values) => chrome.i18n.getMessage(key, values);
+
+/** A message with DOM nodes in place of $1, as a list for Element.append(). */
+function tNodes(key, node) {
+  const [before, after] = t(key, "\n").split("\n");
+  return [before, node, after];
+}
+
 const DEFAULTS = {
   mode: "ask", // "ask" | "auto" | "off"
   videos: true,

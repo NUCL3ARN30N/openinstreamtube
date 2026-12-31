@@ -6,7 +6,7 @@ cd "$(dirname "$0")/../.."
 
 name=openinstreamtube
 files=(manifest.json background.js content.js links.js shared.js popup.html popup.css popup.js
-  prompt.css genius.css fonts.css fonts icons LICENSE)
+  prompt.css genius.css fonts.css fonts icons _locales LICENSE)
 
 rm -rf dist
 mkdir -p "dist/$name-chrome" "dist/$name-firefox"

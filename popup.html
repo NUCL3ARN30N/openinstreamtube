@@ -10,21 +10,21 @@
 <body>
   <header class="logo">
     <span class="logo-icon"><span class="msr" aria-hidden="true">play_arrow</span></span>
-    <h1>Open in <span class="accent">Stream Tube</span></h1>
+    <h1></h1>
   </header>
 
   <button class="btn filled ripple" id="open" type="button" disabled>
-    <span class="msr" aria-hidden="true">open_in_new</span><span id="openLabel">No YouTube video here</span>
+    <span class="msr" aria-hidden="true">open_in_new</span><span id="openLabel" data-i18n="noPage"></span>
   </button>
 
-  <button class="btn outlined ripple" id="resume" type="button" hidden>Resume in this tab</button>
+  <button class="btn outlined ripple" id="resume" type="button" data-i18n="resume" hidden></button>
 
   <fieldset>
-    <legend>YouTube links</legend>
+    <legend data-i18n="modeTitle"></legend>
     <div class="segmented">
-      <label><input type="radio" name="mode" value="ask"><span>Ask me</span></label>
-      <label><input type="radio" name="mode" value="auto"><span>Always open</span></label>
-      <label><input type="radio" name="mode" value="off"><span>Off</span></label>
+      <label><input type="radio" name="mode" value="ask"><span data-i18n="mode_ask"></span></label>
+      <label><input type="radio" name="mode" value="auto"><span data-i18n="mode_auto"></span></label>
+      <label><input type="radio" name="mode" value="off"><span data-i18n="mode_off"></span></label>
     </div>
     <p class="hint" id="modeHint"></p>
   </fieldset>
@@ -32,37 +32,37 @@
   <fieldset id="channel" hidden>
     <legend id="channelName"></legend>
     <div class="segmented">
-      <label><input type="radio" name="rule" value=""><span>Default</span></label>
-      <label><input type="radio" name="rule" value="always"><span>Always</span></label>
-      <label><input type="radio" name="rule" value="never"><span>Never</span></label>
+      <label><input type="radio" name="rule" value=""><span data-i18n="rule_default"></span></label>
+      <label><input type="radio" name="rule" value="always"><span data-i18n="rule_always"></span></label>
+      <label><input type="radio" name="rule" value="never"><span data-i18n="rule_never"></span></label>
     </div>
   </fieldset>
 
   <details name="section">
-    <summary>Link types</summary>
+    <summary data-i18n="typesTitle"></summary>
     <fieldset id="kinds">
-    <label class="row">Videos and live streams<input class="switch" type="checkbox" role="switch" name="videos"></label>
-    <label class="row">Shorts<input class="switch" type="checkbox" role="switch" name="shorts"></label>
-    <label class="row">Playlists<input class="switch" type="checkbox" role="switch" name="playlists"></label>
-    <label class="row">Channels<input class="switch" type="checkbox" role="switch" name="channels"></label>
+      <label class="row"><span data-i18n="type_videos"></span><input class="switch" type="checkbox" role="switch" name="videos"></label>
+      <label class="row"><span data-i18n="type_shorts"></span><input class="switch" type="checkbox" role="switch" name="shorts"></label>
+      <label class="row"><span data-i18n="type_playlists"></span><input class="switch" type="checkbox" role="switch" name="playlists"></label>
+      <label class="row"><span data-i18n="type_channels"></span><input class="switch" type="checkbox" role="switch" name="channels"></label>
     </fieldset>
   </details>
 
   <details name="section">
-    <summary>Options</summary>
+    <summary data-i18n="optionsTitle"></summary>
     <label class="row">
-      <span>Links on all websites<small>Skips YouTube when you click a link elsewhere. Needs "Always open". Reload open pages afterwards.</small></span>
+      <span><span data-i18n="allSites"></span><small data-i18n="allSitesNote"></small></span>
       <input class="switch" type="checkbox" role="switch" id="allSites">
     </label>
-    <label class="row">Button on YouTube pages<input class="switch" type="checkbox" role="switch" name="showButton"></label>
+    <label class="row"><span data-i18n="showButton"></span><input class="switch" type="checkbox" role="switch" name="showButton"></label>
     <label class="row">
-      <span>Close the YouTube tab<small>Turn this on once your browser always allows Stream Tube links.</small></span>
+      <span><span data-i18n="closeTab"></span><small data-i18n="closeTabNote"></small></span>
       <input class="switch" type="checkbox" role="switch" name="closeTab">
     </label>
   </details>
 
   <details name="section" id="exceptions" hidden>
-    <summary>Channel exceptions</summary>
+    <summary data-i18n="exceptionsTitle"></summary>
     <ul></ul>
   </details>
 

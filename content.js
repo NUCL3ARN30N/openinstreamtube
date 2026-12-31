@@ -117,7 +117,7 @@
       pageButton = null;
     } else if (!pageButton) {
       const button = el("button", { className: "btn filled ripple page-button", type: "button", hidden: true },
-        icon("play_arrow"), "Open in Stream Tube");
+        icon("play_arrow"), t("openInApp"));
       button.addEventListener("click", () => {
         const target = parseYouTube(location.href);
         if (target) handOver(target);
@@ -140,7 +140,6 @@
   function showPanel(state, target) {
     closePanel();
     hold();
-    const noun = { video: "video", short: "Short", playlist: "playlist", channel: "channel" }[target.kind];
     // the link was clicked on another YouTube page, which is still there to browse
     const browsing = !isThisPage(target);
     const remember = el("input", { type: "checkbox" });
@@ -148,7 +147,7 @@
     const keepBrowsing = state === "opened" && browsing;
     const open = el("button", { className: "btn filled ripple", type: "button" },
       icon(keepBrowsing ? "check" : "play_arrow"),
-      keepBrowsing ? "Keep browsing" : { ask: "Open in Stream Tube", opened: "Open again", failed: "Try again" }[state]);
+      t(keepBrowsing ? "keepBrowsing" : { ask: "openInApp", opened: "openAgain", failed: "tryAgain" }[state]));
     open.addEventListener("click", () => {
       if (keepBrowsing) return dismiss();
       if (remember.checked) chrome.storage.sync.set({ mode: "auto" });
@@ -156,7 +155,7 @@
     });
 
     const stayButton = el("button", { className: "btn outlined ripple", type: "button" },
-      state === "ask" ? "Stay on YouTube" : "Use YouTube instead");
+      t(state === "ask" ? "stay" : "useYouTube"));
     stayButton.addEventListener("click", () => {
       if (remember.checked) chrome.storage.sync.set({ mode: "off" });
       stay(target);
@@ -164,15 +163,16 @@
 
     const title = el("h2", { id: "title" });
     const text = el("p");
+    const appName = el("span", { className: "accent", textContent: "Stream Tube" });
     if (state === "ask") {
-      title.append(`Open this ${noun} in `, el("span", { className: "accent", textContent: "Stream Tube" }), "?");
-      text.textContent = "If you stay on YouTube, you won't be asked again in this tab.";
+      title.append(...tNodes("ask_" + target.kind, appName));
+      text.textContent = t("askNote");
     } else if (state === "opened") {
-      title.append("Opened in ", el("span", { className: "accent", textContent: "Stream Tube" }));
-      text.textContent = browsing ? "You can keep browsing here." : "This tab stays paused.";
+      title.append(...tNodes("opened", appName));
+      text.textContent = t(browsing ? "openedBrowsing" : "openedPaused");
     } else {
-      title.append("Couldn't open this channel");
-      text.textContent = "Its channel ID could not be looked up on YouTube.";
+      title.append(t("failed"));
+      text.textContent = t("failedNote");
     }
 
     const dialog = el("dialog", {},
@@ -180,10 +180,10 @@
       title, text,
       el("div", { className: "actions" }, open, stayButton));
     dialog.setAttribute("aria-labelledby", "title");
-    if (state === "ask") dialog.append(el("label", { className: "remember" }, remember, "Remember my choice"));
+    if (state === "ask") dialog.append(el("label", { className: "remember" }, remember, t("remember")));
     if (state === "opened") {
-      dialog.append(el("p", { className: "note" }, "Nothing happened? Allow the browser's prompt, or ",
-        el("a", { className: "link", href: APP_URL, target: "_blank", rel: "noopener", textContent: "install Stream Tube" }), "."));
+      dialog.append(el("p", { className: "note" }, ...tNodes("nothingHappened",
+        el("a", { className: "link", href: APP_URL, target: "_blank", rel: "noopener", textContent: t("installApp") }))));
     }
     dialog.addEventListener("close", () => { browsing ? dismiss() : stay(target); }); // Escape
 

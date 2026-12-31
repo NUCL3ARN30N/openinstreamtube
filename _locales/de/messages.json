@@ -1,0 +1,161 @@
+{
+  "extName": {
+    "message": "In Stream Tube öffnen"
+  },
+  "extDescription": {
+    "message": "Öffnet YouTube-Links in der Desktop-App Stream Tube, automatisch oder nach Rückfrage."
+  },
+  "commandOpen": {
+    "message": "Aktuelle YouTube-Seite in Stream Tube öffnen"
+  },
+  "menuOpenLink": {
+    "message": "Link in Stream Tube öffnen"
+  },
+  "openInApp": {
+    "message": "In Stream Tube öffnen"
+  },
+  "heading": {
+    "message": "In $1 öffnen"
+  },
+  "ask_video": {
+    "message": "Dieses Video in $1 öffnen?"
+  },
+  "ask_short": {
+    "message": "Diesen Short in $1 öffnen?"
+  },
+  "ask_playlist": {
+    "message": "Diese Playlist in $1 öffnen?"
+  },
+  "ask_channel": {
+    "message": "Diesen Kanal in $1 öffnen?"
+  },
+  "askNote": {
+    "message": "Wenn du auf YouTube bleibst, wirst du in diesem Tab nicht mehr gefragt."
+  },
+  "stay": {
+    "message": "Auf YouTube bleiben"
+  },
+  "remember": {
+    "message": "Auswahl merken"
+  },
+  "opened": {
+    "message": "In $1 geöffnet"
+  },
+  "openedPaused": {
+    "message": "Dieser Tab bleibt pausiert."
+  },
+  "openedBrowsing": {
+    "message": "Du kannst hier weiterstöbern."
+  },
+  "openAgain": {
+    "message": "Erneut öffnen"
+  },
+  "keepBrowsing": {
+    "message": "Weiterstöbern"
+  },
+  "useYouTube": {
+    "message": "Stattdessen YouTube nutzen"
+  },
+  "nothingHappened": {
+    "message": "Nichts passiert? Erlaube die Rückfrage des Browsers oder $1."
+  },
+  "installApp": {
+    "message": "installiere Stream Tube"
+  },
+  "failed": {
+    "message": "Kanal konnte nicht geöffnet werden"
+  },
+  "failedNote": {
+    "message": "Die Kanal-ID konnte bei YouTube nicht ermittelt werden."
+  },
+  "tryAgain": {
+    "message": "Erneut versuchen"
+  },
+  "noPage": {
+    "message": "Hier ist kein YouTube-Video"
+  },
+  "open_video": {
+    "message": "Dieses Video öffnen"
+  },
+  "open_short": {
+    "message": "Diesen Short öffnen"
+  },
+  "open_playlist": {
+    "message": "Diese Playlist öffnen"
+  },
+  "open_channel": {
+    "message": "Diesen Kanal öffnen"
+  },
+  "resume": {
+    "message": "In diesem Tab wieder aktivieren"
+  },
+  "modeTitle": {
+    "message": "YouTube-Links"
+  },
+  "mode_ask": {
+    "message": "Fragen"
+  },
+  "mode_auto": {
+    "message": "Immer öffnen"
+  },
+  "mode_off": {
+    "message": "Aus"
+  },
+  "hint_ask": {
+    "message": "Fragt nach, bevor eine YouTube-Seite in Stream Tube geöffnet wird."
+  },
+  "hint_auto": {
+    "message": "YouTube-Seiten werden sofort in Stream Tube geöffnet."
+  },
+  "hint_off": {
+    "message": "Öffnet Stream Tube nur über eine Schaltfläche, Alt+S oder das Rechtsklickmenü."
+  },
+  "rule_default": {
+    "message": "Standard"
+  },
+  "rule_always": {
+    "message": "Immer"
+  },
+  "rule_never": {
+    "message": "Nie"
+  },
+  "typesTitle": {
+    "message": "Link-Arten"
+  },
+  "type_videos": {
+    "message": "Videos und Livestreams"
+  },
+  "type_shorts": {
+    "message": "Shorts"
+  },
+  "type_playlists": {
+    "message": "Playlists"
+  },
+  "type_channels": {
+    "message": "Kanäle"
+  },
+  "optionsTitle": {
+    "message": "Optionen"
+  },
+  "allSites": {
+    "message": "Links auf allen Websites"
+  },
+  "allSitesNote": {
+    "message": "Überspringt YouTube bei Links auf anderen Seiten. Benötigt „Immer öffnen“. Offene Seiten danach neu laden."
+  },
+  "showButton": {
+    "message": "Schaltfläche auf YouTube-Seiten"
+  },
+  "closeTab": {
+    "message": "YouTube-Tab schließen"
+  },
+  "closeTabNote": {
+    "message": "Erst einschalten, wenn dein Browser Stream-Tube-Links immer zulässt."
+  },
+  "exceptionsTitle": {
+    "message": "Kanal-Ausnahmen"
+  },
+  "removeException": {
+    "message": "$1 entfernen"
+  }
+}
