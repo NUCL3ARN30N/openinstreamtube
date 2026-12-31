@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 name=openinstreamtube
-files=(manifest.json background.js content.js shared.js popup.html popup.css popup.js
+files=(manifest.json background.js content.js links.js shared.js popup.html popup.css popup.js
   prompt.css genius.css fonts.css fonts icons LICENSE)
 
 rm -rf dist

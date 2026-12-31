@@ -11,6 +11,9 @@ const DEFAULTS = {
   showButton: true,
 };
 
+/** Optional access that lets links.js run on other websites. */
+const ALL_SITES = { origins: ["*://*/*"] };
+
 const KIND_SETTING = { video: "videos", short: "shorts", playlist: "playlists", channel: "channels" };
 
 /** What a YouTube URL points to, or null when Stream Tube has no page for it. */

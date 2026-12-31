@@ -10,7 +10,27 @@ chrome.runtime.onInstalled.addListener(() => {
       targetUrlPatterns: ["*://*.youtube.com/*", "*://youtube.com/*", "*://youtu.be/*"],
     });
   });
+  syncLinkScript();
 });
+
+/** Runs links.js on other websites for as long as the optional access is granted. */
+async function syncLinkScript() {
+  const granted = await chrome.permissions.contains(ALL_SITES);
+  const [registered] = await chrome.scripting.getRegisteredContentScripts({ ids: ["links"] });
+  if (granted && !registered) {
+    await chrome.scripting.registerContentScripts([{
+      id: "links",
+      matches: ALL_SITES.origins,
+      excludeMatches: chrome.runtime.getManifest().host_permissions,
+      js: ["shared.js", "links.js"],
+      runAt: "document_start",
+    }]);
+  } else if (!granted && registered) {
+    await chrome.scripting.unregisterContentScripts({ ids: ["links"] });
+  }
+}
+chrome.permissions.onAdded.addListener(syncLinkScript);
+chrome.permissions.onRemoved.addListener(syncLinkScript);
 
 /** Stream Tube only understands /channel/UC… links, so look the ID up for @handles. */
 async function resolveHref(target) {
@@ -21,15 +41,29 @@ async function resolveHref(target) {
   return "https://www.youtube.com/channel/" + id;
 }
 
-chrome.contextMenus.onClicked.addListener(async (info, tab) => {
-  const target = parseYouTube(info.linkUrl);
-  if (!target || !tab) return;
+/**
+ * Launches the app from a tab on any website. Browsers tie "Always allow" to whoever
+ * opens the link, here the extension, so allowing it once covers every website.
+ */
+async function openFromTab(target, tab) {
   try {
     await chrome.tabs.update(tab.id, { url: appLink(await resolveHref(target)) });
+    return true;
   } catch (e) {
     console.warn("Could not open the link in Stream Tube:", e);
+    return false;
   }
+}
+
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+  const target = parseYouTube(info.linkUrl);
+  if (target && tab) openFromTab(target, tab);
 });
+
+/** A click caught by links.js, which may still run in open tabs after access was removed. */
+async function openLink(target, tab) {
+  return (await chrome.permissions.contains(ALL_SITES)) && openFromTab(target, tab);
+}
 
 chrome.commands.onCommand.addListener((command, tab) => {
   // Rejects on pages without the content script, which is every page but YouTube
@@ -39,6 +73,10 @@ chrome.commands.onCommand.addListener((command, tab) => {
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (msg.type === "resolve") {
     resolveHref(msg.target).then((href) => reply({ href }), () => reply({}));
+    return true;
+  }
+  if (msg.type === "open-link") {
+    openLink(msg.target, sender.tab).then((opened) => reply({ opened }));
     return true;
   }
   if (msg.type === "close-tab" && sender.tab) chrome.tabs.remove(sender.tab.id);
