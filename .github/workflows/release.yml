@@ -19,7 +19,8 @@ permissions:
 
 concurrency:
   group: release
-  cancel-in-progress: true
+  # never interrupt a signing upload: Mozilla accepts each version only once
+  cancel-in-progress: false
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -27,6 +28,9 @@ env:
 jobs:
   package:
     runs-on: ubuntu-latest
+    env:
+      AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+      AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
 
     steps:
       - name: Checkout repository
@@ -36,6 +40,24 @@ jobs:
 
       - name: Build packages
         run: bash .github/scripts/package.sh
+
+      # Needs the two addons.mozilla.org API secrets. Raise the version in manifest.json
+      # to publish a new signed build; until then the previous one stays in the release.
+      - name: Sign the Firefox add-on
+        if: env.AMO_JWT_ISSUER != '' && env.AMO_JWT_SECRET != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./manifest.json').version")
+          gh release download latest --pattern updates.json --dir signed 2>/dev/null || mkdir -p signed
+          if grep -qF "\"version\": \"${version}\"" signed/updates.json 2>/dev/null; then
+            echo "Version ${version} is already signed."
+            exit 0
+          fi
+          npx --yes web-ext@8 sign --channel unlisted \
+            --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET" \
+            --source-dir dist/openinstreamtube-firefox --artifacts-dir signed
+          mv signed/*.xpi dist/openinstreamtube-firefox.xpi
 
       - name: Publish to the "latest" release
         env:
@@ -50,13 +72,23 @@ jobs:
 
           **Firefox (147+):** download \`openinstreamtube-firefox.zip\`, open \`about:debugging#/runtime/this-firefox\`, click **Load Temporary Add-on** and pick the zip."
 
+          files=(dist/openinstreamtube-chrome.zip dist/openinstreamtube-firefox.zip)
+          if [ -f dist/openinstreamtube-firefox.xpi ]; then
+            files+=(dist/openinstreamtube-firefox.xpi dist/updates.json)
+          fi
+          if [ -f dist/openinstreamtube-firefox.xpi ] || [ -f signed/updates.json ]; then
+            notes="${notes}
+
+          **Firefox, permanent install:** open \`openinstreamtube-firefox.xpi\` in Firefox. It is signed by Mozilla and updates itself."
+          fi
+
           git tag -f latest
           git push -f origin refs/tags/latest
 
           if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest dist/openinstreamtube-chrome.zip dist/openinstreamtube-firefox.zip --clobber
+            gh release upload latest "${files[@]}" --clobber
             gh release edit latest --title "$title" --notes "$notes" --latest
           else
-            gh release create latest dist/openinstreamtube-chrome.zip dist/openinstreamtube-firefox.zip \
+            gh release create latest "${files[@]}" \
               --title "$title" --notes "$notes" --latest
           fi
