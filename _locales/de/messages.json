@@ -157,5 +157,11 @@
   },
   "removeException": {
     "message": "$1 entfernen"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "back": {
+    "message": "Zurück"
   }
 }

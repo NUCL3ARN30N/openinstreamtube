@@ -15,9 +15,9 @@
 
 ## Screenshots
 
-| Prompt | Opened | Popup |
-| :----: | :----: | :---: |
-| <img src="screenshots/prompt.png" alt="Prompt asking whether to open the video in Stream Tube" width="300"> | <img src="screenshots/opened.png" alt="Panel shown after the video was opened in Stream Tube" width="300"> | <img src="screenshots/popup.png" alt="Toolbar popup with all settings" width="200"> |
+| Prompt | Popup | Settings |
+| :----: | :---: | :------: |
+| <img src="screenshots/prompt.png" alt="Prompt asking whether to open the video in Stream Tube" width="300"> | <img src="screenshots/popup.png" alt="Toolbar popup with the mode and the exception for this channel" width="200"> | <img src="screenshots/settings.png" alt="Settings in the toolbar popup" width="200"> |
 
 ## Quick Start
 
@@ -32,6 +32,17 @@ The downloads contain only the files the extension needs and are rebuilt automat
 
 Then open a YouTube video. When the browser asks whether it may open Stream Tube, choose to **always allow** it.
 
+### Signing the Firefox Add-on
+
+Release builds are signed by Mozilla, so they stay installed, once these repository secrets exist. The keys come from [addons.mozilla.org](https://addons.mozilla.org/developers/addon/api/key/).
+
+| Secret           | Value      |
+| ---------------- | ---------- |
+| `AMO_JWT_ISSUER` | JWT issuer |
+| `AMO_JWT_SECRET` | JWT secret |
+
+Mozilla accepts each version once, so raise `version` in `manifest.json` for every signed release.
+
 ## Modes
 
 | Mode            | Description                                                                                                         |
@@ -40,7 +51,7 @@ Then open a YouTube video. When the browser asks whether it may open Stream Tube
 | **Always open** | Hands YouTube pages over right away. Links clicked on YouTube open in the app while you keep browsing               |
 | **Off**         | Does nothing until you use the toolbar button or the right-click menu                                               |
 
-Choosing to stay on YouTube applies to that tab until you close it.
+Choosing to stay on YouTube applies to that tab until you close it or press **Resume in this tab** in the popup.
 
 ## Link Types
 
@@ -53,26 +64,35 @@ Choosing to stay on YouTube applies to that tab until you close it.
 
 ## Features
 
-| Feature              | Description                                                                                              |
-| -------------------- | -------------------------------------------------------------------------------------------------------- |
-| **Keeps your place** | Passes on the timestamp in the link, or the current position if you have already started watching        |
-| **Right-click menu** | "Open link in Stream Tube" on YouTube links on any website                                               |
-| **Channel handles**  | Looks up the channel ID behind an `@handle`, which Stream Tube needs                                     |
-| **Close the tab**    | Optionally closes the YouTube tab afterwards. Always allow Stream Tube links in the browser before turning this on |
+| #  | Feature                   | Description                                                                                                                       |
+| -- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 1  | **Links on all websites** | Opens YouTube links clicked on any site without loading YouTube first. Optional, needs **Always open** mode                       |
+| 2  | **Channel exceptions**    | Always or never open a channel in Stream Tube. Set it in the popup on one of its pages. Ignored while the mode is **Off**         |
+| 3  | **Keyboard shortcut**     | `Alt+S` opens the current YouTube page in the app. Change it at `chrome://extensions/shortcuts` or in Firefox's add-on settings   |
+| 4  | **Page button**           | A small button on YouTube pages, which can be hidden                                                                              |
+| 5  | **Right-click menu**      | "Open link in Stream Tube" on YouTube links on any website                                                                        |
+| 6  | **Keeps your place**      | Passes on the timestamp in the link, or the current position if you have already started watching                                 |
+| 7  | **Channel handles**       | Looks up the channel ID behind an `@handle`, which Stream Tube needs                                                              |
+| 8  | **Close the tab**         | Optionally closes the YouTube tab afterwards. Always allow Stream Tube links in the browser before turning this on                |
+| 9  | **Languages**             | English and German, following the browser                                                                                         |
+
+The browser usually asks for permission twice: once for links opened from YouTube, and once for links opened from other websites.
 
 ## Permissions
 
-| Permission     | Used for                                                    |
-| -------------- | ----------------------------------------------------------- |
-| `youtube.com`  | Showing the prompt and looking up channel IDs               |
-| `storage`      | Saving your settings                                        |
-| `contextMenus` | The right-click menu entry                                  |
+| Permission               | Used for                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| `youtube.com`            | Showing the prompt and looking up channels                                      |
+| `storage`                | Saving your settings                                                            |
+| `contextMenus`           | The right-click menu entry                                                      |
+| `scripting`              | Turning **Links on all websites** on and off                                    |
+| All websites (optional)  | Catching YouTube links there. Only requested when you turn that setting on      |
 
 ## Requirements
 
 **Browser:** Any modern Chromium-based browser (Chrome, Edge, Brave) 114+, or Firefox 147+  
 **App:** [Stream Tube](https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop) (not affiliated with this extension)  
-**Server:** None — no data is collected, and the only request goes to YouTube for the channel lookup  
+**Server:** None — no data is collected, and the only requests go to YouTube to look up channels  
 **Fonts:** Roboto Flex and Playfair Display (OFL 1.1), Material Symbols (Apache 2.0), all bundled  
 **Homepage:** [genius-space.org](https://genius-space.org)
 

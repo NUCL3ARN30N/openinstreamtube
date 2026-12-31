@@ -157,5 +157,11 @@
   },
   "removeException": {
     "message": "Remove $1"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "back": {
+    "message": "Back"
   }
 }

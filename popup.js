@@ -4,6 +4,16 @@ document.querySelector("h1").append(...tNodes("heading",
   Object.assign(document.createElement("span"), { className: "accent", textContent: "Stream Tube" })));
 for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = t(node.dataset.i18n);
 
+const toggle = document.getElementById("toggle");
+function showSettings(show) {
+  document.getElementById("main").hidden = show;
+  document.getElementById("settings").hidden = !show;
+  toggle.firstElementChild.textContent = show ? "arrow_back" : "settings";
+  toggle.ariaLabel = toggle.title = t(show ? "back" : "settings");
+}
+toggle.addEventListener("click", () => showSettings(document.getElementById("settings").hidden));
+showSettings(false);
+
 const inputs = [...document.querySelectorAll("input[name]:not([name=rule])")];
 
 function showMode(mode) {
