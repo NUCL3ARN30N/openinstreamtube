@@ -29,6 +29,15 @@
     <p class="hint" id="modeHint"></p>
   </fieldset>
 
+  <fieldset id="channel" hidden>
+    <legend id="channelName"></legend>
+    <div class="segmented">
+      <label><input type="radio" name="rule" value=""><span>Default</span></label>
+      <label><input type="radio" name="rule" value="always"><span>Always</span></label>
+      <label><input type="radio" name="rule" value="never"><span>Never</span></label>
+    </div>
+  </fieldset>
+
   <details name="section">
     <summary>Link types</summary>
     <fieldset id="kinds">
@@ -50,6 +59,11 @@
       <span>Close the YouTube tab<small>Turn this on once your browser always allows Stream Tube links.</small></span>
       <input class="switch" type="checkbox" role="switch" name="closeTab">
     </label>
+  </details>
+
+  <details name="section" id="exceptions" hidden>
+    <summary>Channel exceptions</summary>
+    <ul></ul>
   </details>
 
   <script src="shared.js"></script>

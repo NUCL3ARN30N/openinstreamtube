@@ -11,6 +11,34 @@ const DEFAULTS = {
   showButton: true,
 };
 
+/** Channel exceptions are stored next to the settings, as "ch:UC…": { name, rule }. */
+const CHANNEL_PREFIX = "ch:";
+
+async function loadSettings() {
+  return { ...DEFAULTS, ...(await chrome.storage.sync.get(null)) };
+}
+
+function applyChanges(settings, changes) {
+  for (const [key, { newValue }] of Object.entries(changes)) {
+    if (newValue !== undefined) settings[key] = newValue;
+    else if (key in DEFAULTS) settings[key] = DEFAULTS[key];
+    else delete settings[key];
+  }
+}
+
+const hasExceptions = (settings) => Object.keys(settings).some((key) => key.startsWith(CHANNEL_PREFIX));
+
+/**
+ * The exception for the target's channel: "always", "never" or undefined.
+ * `find` looks the channel up; without an answer within 2 seconds there is no exception.
+ */
+async function channelRule(settings, target, find) {
+  if (!hasExceptions(settings)) return undefined;
+  const timeout = new Promise((done) => setTimeout(done, 2000));
+  const channel = await Promise.race([find(target).catch(() => null), timeout]);
+  return channel?.id && settings[CHANNEL_PREFIX + channel.id]?.rule;
+}
+
 /** Optional access that lets links.js run on other websites. */
 const ALL_SITES = { origins: ["*://*/*"] };
 

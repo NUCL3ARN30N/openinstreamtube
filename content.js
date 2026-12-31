@@ -195,20 +195,27 @@
 
   // ---- Deciding what to do with a page ----
 
+  const ruleFor = (target) =>
+    channelRule(settings, target, (t) => chrome.runtime.sendMessage({ type: "channel", target: t }));
+
   /** `revisit`: reached by reload or back/forward, so don't launch the app again unasked. */
-  function handlePage(revisit) {
+  async function handlePage(revisit) {
     const target = parseYouTube(location.href);
     if (keyOf(target) === current) return;
     current = keyOf(target);
     closePanel();
     if (!wanted(target)) return release();
-    if (settings.mode === "ask") showPanel("ask", target);
+    hold(); // while the channel is looked up
+    const rule = await ruleFor(target);
+    if (keyOf(target) !== current) return; // navigated on in the meantime
+    if (rule === "never") release();
+    else if (settings.mode === "ask" && rule !== "always") showPanel("ask", target);
     else if (revisit) showPanel("opened", target);
     else handOver(target);
   }
 
   // Automatic mode: links clicked on YouTube open in the app without leaving the page.
-  document.addEventListener("click", (e) => {
+  document.addEventListener("click", async (e) => {
     if (settings.mode !== "auto" || !e.isTrusted || e.button || e.ctrlKey || e.shiftKey || e.metaKey || e.altKey) return;
     const link = e.composedPath().find((n) => n instanceof HTMLAnchorElement && n.href);
     const target = link && parseYouTube(link.href);
@@ -216,12 +223,13 @@
     if (!wanted(target) || isThisPage(target)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    handOver(target);
+    if ((await ruleFor(target)) === "never") location.href = target.href;
+    else handOver(target);
   }, true);
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "sync") return;
-    for (const [key, { newValue }] of Object.entries(changes)) settings[key] = newValue ?? DEFAULTS[key];
+    applyChanges(settings, changes);
     updatePageButton();
   });
 
@@ -237,7 +245,7 @@
     if (msg.type === "open" && target) handOver(target);
   });
 
-  settings = await chrome.storage.sync.get(DEFAULTS);
+  settings = await loadSettings();
 
   // Wait until the tab is really looked at: not prerendered, not in the background.
   if (document.prerendering) {

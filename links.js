@@ -3,8 +3,7 @@
 (async () => {
   let settings = { ...DEFAULTS };
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== "sync") return;
-    for (const [key, { newValue }] of Object.entries(changes)) settings[key] = newValue ?? DEFAULTS[key];
+    if (area === "sync") applyChanges(settings, changes);
   });
 
   function follow(link) {
@@ -24,5 +23,5 @@
     if (!res?.opened) follow(link);
   }, true);
 
-  settings = await chrome.storage.sync.get(DEFAULTS);
+  settings = await loadSettings();
 })();
