@@ -1,0 +1,23 @@
+/* Bundled so nothing is requested from Google Fonts.
+   Prefixed names keep them from clashing with fonts YouTube loads. */
+@font-face {
+  font-family: 'GS Roboto Flex';
+  font-weight: 400 600;
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/roboto-flex.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'GS Playfair Display';
+  font-weight: 700;
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/playfair-bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'GS Playfair Display';
+  font-style: italic;
+  font-weight: 400;
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/playfair-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'GS Material Symbols';
+  font-display: block;
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/material-symbols.woff2') format('woff2');
+}

@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Open in Stream Tube",
+  "version": "1.0.0",
+  "description": "Opens YouTube links in the Stream Tube desktop app, either automatically or after asking you.",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage", "contextMenus"],
+  "host_permissions": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Open in Stream Tube",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+      "js": ["shared.js", "content.js"],
+      "css": ["fonts.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["genius.css", "prompt.css", "fonts/*"],
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"]
+    }
+  ]
+}

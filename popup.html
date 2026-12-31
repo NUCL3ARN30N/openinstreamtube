@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Open in Stream Tube</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="genius.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="logo">
+    <span class="logo-icon"><span class="msr" aria-hidden="true">play_arrow</span></span>
+    <h1>Open in <span class="accent">Stream Tube</span></h1>
+  </header>
+
+  <button class="btn filled ripple" id="open" type="button" disabled>
+    <span class="msr" aria-hidden="true">open_in_new</span><span id="openLabel">No YouTube video here</span>
+  </button>
+
+  <fieldset>
+    <legend>YouTube links</legend>
+    <div class="segmented">
+      <label><input type="radio" name="mode" value="ask"><span>Ask me</span></label>
+      <label><input type="radio" name="mode" value="auto"><span>Always open</span></label>
+      <label><input type="radio" name="mode" value="off"><span>Off</span></label>
+    </div>
+    <p class="hint" id="modeHint"></p>
+  </fieldset>
+
+  <fieldset id="kinds">
+    <legend>Applies to</legend>
+    <label class="row">Videos and live streams<input class="switch" type="checkbox" role="switch" name="videos"></label>
+    <label class="row">Shorts<input class="switch" type="checkbox" role="switch" name="shorts"></label>
+    <label class="row">Playlists<input class="switch" type="checkbox" role="switch" name="playlists"></label>
+    <label class="row">Channels<input class="switch" type="checkbox" role="switch" name="channels"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Afterwards</legend>
+    <label class="row">
+      <span>Close the YouTube tab<small>Turn this on once your browser always allows Stream Tube links.</small></span>
+      <input class="switch" type="checkbox" role="switch" name="closeTab">
+    </label>
+  </fieldset>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
