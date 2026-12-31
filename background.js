@@ -1,4 +1,5 @@
-importScripts("shared.js");
+// Chrome runs this as a service worker; the Firefox manifest loads shared.js itself.
+if (typeof importScripts === "function") importScripts("shared.js");
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {

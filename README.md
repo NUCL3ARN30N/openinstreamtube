@@ -9,6 +9,7 @@
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Manifest V3](https://img.shields.io/badge/Manifest%20V3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)
+![Firefox](https://img.shields.io/badge/Firefox-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)
 
 > Browser extension that opens YouTube links in the Stream Tube desktop app, automatically or after asking
 
@@ -20,12 +21,16 @@
 
 ## Quick Start
 
-| #  | Step                                                                                                                                              |
-| -- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1  | Install [Stream Tube](https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop/releases), which registers the `streamtube://` links used here      |
-| 2  | Clone or download this repository                                                                                                                 |
-| 3  | Open `chrome://extensions/` → enable **Developer Mode** → **Load unpacked** → pick the repository folder                                          |
-| 4  | Open a YouTube video. When the browser asks whether it may open Stream Tube, tick **Always allow**                                                |
+First install [Stream Tube](https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop/releases), which registers the `streamtube://` links used here.
+
+| Browser                   | Steps |
+| ------------------------- | ----- |
+| **Chrome / Edge / Brave** | Download [openinstreamtube-chrome.zip](https://github.com/NUCL3ARN30N/openinstreamtube/releases/latest/download/openinstreamtube-chrome.zip) and unzip it → open `chrome://extensions/` → enable **Developer Mode** → **Load unpacked** → pick the `openinstreamtube-chrome` folder |
+| **Firefox** (147+)        | Download [openinstreamtube-firefox.zip](https://github.com/NUCL3ARN30N/openinstreamtube/releases/latest/download/openinstreamtube-firefox.zip) → open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → pick the zip (Firefox removes it again when it closes) |
+
+The downloads contain only the files the extension needs and are rebuilt automatically whenever the extension changes.
+
+Then open a YouTube video. When the browser asks whether it may open Stream Tube, choose to **always allow** it.
 
 ## Modes
 
@@ -53,7 +58,7 @@ Choosing to stay on YouTube applies to that tab until you close it.
 | **Keeps your place** | Passes on the timestamp in the link, or the current position if you have already started watching        |
 | **Right-click menu** | "Open link in Stream Tube" on YouTube links on any website                                               |
 | **Channel handles**  | Looks up the channel ID behind an `@handle`, which Stream Tube needs                                     |
-| **Close the tab**    | Optionally closes the YouTube tab afterwards. Tick **Always allow** in the browser before turning this on |
+| **Close the tab**    | Optionally closes the YouTube tab afterwards. Always allow Stream Tube links in the browser before turning this on |
 
 ## Permissions
 
@@ -65,7 +70,7 @@ Choosing to stay on YouTube applies to that tab until you close it.
 
 ## Requirements
 
-**Browser:** Any modern Chromium-based browser (Chrome, Edge, Brave), version 114+  
+**Browser:** Any modern Chromium-based browser (Chrome, Edge, Brave) 114+, or Firefox 147+  
 **App:** [Stream Tube](https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop) (not affiliated with this extension)  
 **Server:** None — no data is collected, and the only request goes to YouTube for the channel lookup  
 **Fonts:** Roboto Flex and Playfair Display (OFL 1.1), Material Symbols (Apache 2.0), all bundled  

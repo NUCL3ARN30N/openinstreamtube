@@ -1,0 +1,62 @@
+name: Build Extension Packages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - manifest.json
+      - '*.js'
+      - '*.html'
+      - '*.css'
+      - fonts/**
+      - icons/**
+      - .github/scripts/package.sh
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Build packages
+        run: bash .github/scripts/package.sh
+
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(git rev-parse --short HEAD)
+          version=$(node -p "require('./manifest.json').version")
+          title="Open in Stream Tube v${version} (latest build)"
+          notes="Open in Stream Tube v${version}, built from ${sha} on $(date -u +%Y-%m-%d).
+
+          **Chrome / Edge / Brave:** download \`openinstreamtube-chrome.zip\`, unzip it, open \`chrome://extensions/\`, enable **Developer Mode**, click **Load unpacked** and pick the \`openinstreamtube-chrome\` folder.
+
+          **Firefox (147+):** download \`openinstreamtube-firefox.zip\`, open \`about:debugging#/runtime/this-firefox\`, click **Load Temporary Add-on** and pick the zip."
+
+          git tag -f latest
+          git push -f origin refs/tags/latest
+
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest dist/openinstreamtube-chrome.zip dist/openinstreamtube-firefox.zip --clobber
+            gh release edit latest --title "$title" --notes "$notes" --latest
+          else
+            gh release create latest dist/openinstreamtube-chrome.zip dist/openinstreamtube-firefox.zip \
+              --title "$title" --notes "$notes" --latest
+          fi
