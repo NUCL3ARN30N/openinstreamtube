@@ -17,6 +17,8 @@
     <span class="msr" aria-hidden="true">open_in_new</span><span id="openLabel">No YouTube video here</span>
   </button>
 
+  <button class="btn outlined ripple" id="resume" type="button" hidden>Resume in this tab</button>
+
   <fieldset>
     <legend>YouTube links</legend>
     <div class="segmented">
@@ -27,21 +29,24 @@
     <p class="hint" id="modeHint"></p>
   </fieldset>
 
-  <fieldset id="kinds">
-    <legend>Applies to</legend>
+  <details name="section">
+    <summary>Link types</summary>
+    <fieldset id="kinds">
     <label class="row">Videos and live streams<input class="switch" type="checkbox" role="switch" name="videos"></label>
     <label class="row">Shorts<input class="switch" type="checkbox" role="switch" name="shorts"></label>
     <label class="row">Playlists<input class="switch" type="checkbox" role="switch" name="playlists"></label>
     <label class="row">Channels<input class="switch" type="checkbox" role="switch" name="channels"></label>
-  </fieldset>
+    </fieldset>
+  </details>
 
-  <fieldset>
-    <legend>Afterwards</legend>
+  <details name="section">
+    <summary>Options</summary>
+    <label class="row">Button on YouTube pages<input class="switch" type="checkbox" role="switch" name="showButton"></label>
     <label class="row">
       <span>Close the YouTube tab<small>Turn this on once your browser always allows Stream Tube links.</small></span>
       <input class="switch" type="checkbox" role="switch" name="closeTab">
     </label>
-  </fieldset>
+  </details>
 
   <script src="shared.js"></script>
   <script src="popup.js"></script>

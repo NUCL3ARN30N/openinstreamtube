@@ -1,5 +1,10 @@
 :host { color-scheme: dark; }
 
+.page-button {
+  position: fixed; right: 24px; bottom: 24px; z-index: 2147483647;
+  box-shadow: var(--elev-4);
+}
+
 dialog {
   margin: auto;
   width: min(440px, calc(100vw - 32px));

@@ -27,9 +27,17 @@ function showMode(mode) {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   // Rejects on pages without the content script, which is every page but YouTube
   const page = await chrome.tabs.sendMessage(tab.id, { type: "page" }).catch(() => null);
-  if (!page?.kind) return;
+  if (!page?.target) return;
+
+  const resume = document.getElementById("resume");
+  resume.hidden = !page.staying || settings.mode === "off";
+  resume.addEventListener("click", async () => {
+    await chrome.tabs.sendMessage(tab.id, { type: "resume" }).catch(() => {});
+    window.close();
+  });
+
   const open = document.getElementById("open");
-  document.getElementById("openLabel").textContent = PAGE_LABEL[page.kind];
+  document.getElementById("openLabel").textContent = PAGE_LABEL[page.target.kind];
   open.disabled = false;
   open.addEventListener("click", async () => {
     await chrome.tabs.sendMessage(tab.id, { type: "open" }).catch(() => {});

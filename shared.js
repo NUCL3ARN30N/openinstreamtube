@@ -8,6 +8,7 @@ const DEFAULTS = {
   playlists: true,
   channels: false,
   closeTab: false,
+  showButton: true,
 };
 
 const KIND_SETTING = { video: "videos", short: "shorts", playlist: "playlists", channel: "channels" };

@@ -6,6 +6,7 @@
   let settings = { ...DEFAULTS };
   let current = null; // key of the page that was handled last
   let panel = null;
+  let pageButton = null;
   let holding = false;
   let launchFrame = null;
   const held = new Set(); // media this script paused, to resume on release
@@ -92,6 +93,37 @@
   function closePanel() {
     panel?.remove();
     panel = null;
+    updatePageButton();
+  }
+
+  /** Puts `node` on the page in a closed shadow root, isolated from YouTube's styles. */
+  function mount(hostName, node, onReady) {
+    const host = el(hostName);
+    const root = host.attachShadow({ mode: "closed" });
+    const sheets = ["genius.css", "prompt.css"].map((file) =>
+      el("link", { rel: "stylesheet", href: chrome.runtime.getURL(file) }));
+    const loaded = Promise.all(sheets.map((s) => new Promise((done) => { s.onload = s.onerror = done; })));
+    root.append(...sheets, node);
+    document.documentElement.append(host);
+    loaded.then(() => { if (host.isConnected) onReady(); });
+    return host;
+  }
+
+  /** The small button on pages Stream Tube can open, while no panel is in the way. */
+  function updatePageButton() {
+    const show = settings.showButton && !panel && !!parseYouTube(location.href);
+    if (!show) {
+      pageButton?.remove();
+      pageButton = null;
+    } else if (!pageButton) {
+      const button = el("button", { className: "btn filled ripple page-button", type: "button", hidden: true },
+        icon("play_arrow"), "Open in Stream Tube");
+      button.addEventListener("click", () => {
+        const target = parseYouTube(location.href);
+        if (target) handOver(target);
+      });
+      pageButton = mount("open-in-stream-tube-button", button, () => { button.hidden = false; });
+    }
   }
 
   function dismiss() {
@@ -155,17 +187,10 @@
     }
     dialog.addEventListener("close", () => { browsing ? dismiss() : stay(target); }); // Escape
 
-    panel = el("open-in-stream-tube");
+    panel = mount("open-in-stream-tube", dialog, () => dialog.showModal());
     // YouTube's keyboard shortcuts must not react to keys pressed in the panel
     for (const type of ["keydown", "keyup", "keypress"]) panel.addEventListener(type, (e) => e.stopPropagation());
-    const root = panel.attachShadow({ mode: "closed" });
-    const sheets = ["genius.css", "prompt.css"].map((file) =>
-      el("link", { rel: "stylesheet", href: chrome.runtime.getURL(file) }));
-    const loaded = Promise.all(sheets.map((s) => new Promise((done) => { s.onload = s.onerror = done; })));
-    root.append(...sheets, dialog);
-    document.documentElement.append(panel);
-    const mine = panel;
-    loaded.then(() => { if (panel === mine) dialog.showModal(); });
+    updatePageButton();
   }
 
   // ---- Deciding what to do with a page ----
@@ -197,12 +222,18 @@
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "sync") return;
     for (const [key, { newValue }] of Object.entries(changes)) settings[key] = newValue ?? DEFAULTS[key];
+    updatePageButton();
   });
 
-  // The toolbar popup opens the current page on request, whatever the mode is.
+  // Popup, keyboard shortcut: open the current page on request, whatever the mode is.
   chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
     const target = parseYouTube(location.href);
-    if (msg.type === "page") reply({ kind: target?.kind });
+    if (msg.type === "page") reply({ target, staying: staying() });
+    if (msg.type === "resume") {
+      sessionStorage.removeItem(STAY_KEY);
+      current = null;
+      handlePage(false);
+    }
     if (msg.type === "open" && target) handOver(target);
   });
 

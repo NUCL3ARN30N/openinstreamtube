@@ -22,6 +22,12 @@
       "48": "icons/icon48.png"
     }
   },
+  "commands": {
+    "open-page": {
+      "suggested_key": { "default": "Alt+S" },
+      "description": "Open the current YouTube page in Stream Tube"
+    }
+  },
   "content_scripts": [
     {
       "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],

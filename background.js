@@ -31,6 +31,11 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   }
 });
 
+chrome.commands.onCommand.addListener((command, tab) => {
+  // Rejects on pages without the content script, which is every page but YouTube
+  if (command === "open-page" && tab) chrome.tabs.sendMessage(tab.id, { type: "open" }).catch(() => {});
+});
+
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (msg.type === "resolve") {
     resolveHref(msg.target).then((href) => reply({ href }), () => reply({}));
